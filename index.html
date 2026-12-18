@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>About my love ♥</title>
+<title>I love putra♥</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1139,9 +1139,9 @@ footer.tiny{
   >
 
     <h1 class="landing-title">
-      About
+      Happy
       <br>
-      <em>My Love</em> ♥
+      <em>Anniversary</em> ♥
     </h1>
 
     <p class="landing-sub">
@@ -1199,7 +1199,7 @@ footer.tiny{
     </button>
 
     <h2 class="gate-heading">
-      Tanggal dan bulan nikah kita?
+      Kode rahasia kita?
     </h2>
 
     <div class="gate-card">
@@ -1333,7 +1333,7 @@ footer.tiny{
 
 
     <footer class="tiny">
-      Make with love by Gianlux
+      Make with love by Aura
     </footer>
 
   </section>
@@ -1418,23 +1418,28 @@ footer.tiny{
     >
 
       <h3>
-        For Arsen,
+        To Love of My Life
       </h3>
 
+     <p>
+       Hi sayang
+      It's our first anniversary anyway :3 huumsss happy anniv sayangku cintaku lucuku gemesku gantengku <3
+     </p>
+
       <p>
-        Sayang, aku tahu banyak sekali masalah yang terjadi pada kita selama ini, aku juga tahu banyak sekali hal yang mampu menyakiti kita satu sama lainnya, tapi untuk saat ini aku ingin menyakinkan satu hal, yakninya aku ingin selalu menggenggammu dalam setiap keadaan.
+        I hope that in our first anniversary, kita bakalan terusss sama sama, bakalan terus saling ngerti dan paham, and i hope setelah ini kita ngga saling selisih paham lebih sering lagi :/ apa yaaa? aku bingung mau ngetik apaaa t___t
       </p>
 
       <p>
-        Aku memang bukan pasangan yang sempurna, bukan orang yang hebat dan luar biasa, bukan orang yang mampu memberikanmu segalanya dan membahagiakan mu seutuhnya, tapi yang pasti saat ini hanya satu hal yang aku inginkan, aku ingin kembali memilikimu, menjadikanmu pasanganku, menjadikanmu istriku, dan menjadikanmu pusat duniaku lagi, tidak peduli apa yang terjadi.
+        Oh iya, aku mau bilang makasihhh banyak karena kamu selalu ada buat aku, selalu ngerti dan paham sama aku jshduehdh. Mas sayang, mas jangan ngerasa sendirian yaa.. ada aku disini yang temenin kamu. Kalau kamu ngerasa hari hari kamu berat, kamu bisa lari ke aku buat peluk aku :3 aku usahakan buat selalu ada :D
       </p>
 
       <p>
-        Jadi.. Maukah kamu menjadi istriku lagi? Mari kita lewati semua badai ini bersama dengan cara saling menggenggam dan saling menjaga, karena aku sangat mencintaimu melebihi diriku sendiri.
+        Thank u for coming, thank u because u have always been there for me, thank u for always understanding and knowing me, thank u for caring and loving me, thank u for still choosing to be here with me. Once again, happy anniversary sayang 🤍
       </p>
 
       <div class="letter-sign">
-        With all my love, Gianlux
+        From ur dearest princess :3
       </div>
 
     </div>
@@ -1819,106 +1824,79 @@ footer.tiny{
      MEMORIES
      ========================= */
 
-  var memoriesData = [
+var memoriesData = [
+  { image:'photo1.jpg', angle:-7, caption:'i love the way u reassure me about everything' },
+  { image:'photo2.jpg', angle:5,  caption:'i always like the way u deal with problems in our relationship :3' },
+  { image:'photo3.jpg', angle:-3, caption:'i always like the way u understand me' },
+  { image:'photo4.jpg', angle:8,  caption:'and i always like when u call me "cantik" in any situation :3' }
+];
 
-    { image:'photo1.jpg', angle:-7 },
-    { image:'photo2.jpg', angle:5 },
-    { image:'photo3.jpg', angle:-3 },
-    { image:'photo4.jpg', angle:8 },
-    { image:'photo5.jpg', angle:-5 },
-    { image:'photo6.jpg', angle:4 },
-    { image:'photo7.jpg', angle:-6 },
-    { image:'photo8.jpg', angle:3 }
+var stackBuilt = false;
 
-  ];
+// Hitung ulang z-index, rotasi, dan posisi sesuai urutan DOM
+// (elemen terakhir = paling atas)
+function reflowStack(){
+  var zone = document.getElementById('stackZone');
+  var cards = zone.children;
+  var total = cards.length;
 
+  for(var i = 0; i < total; i++){
+    var c = cards[i];
+    var depth = total - 1 - i; // 0 = paling atas
+    c.style.zIndex = i + 1;
+    c.style.transform =
+      'rotate(' + c.dataset.angle + 'deg) translateY(' + (depth * 2) + 'px)';
+  }
+}
 
-  var stackBuilt = false;
+function buildMemories(){
+  if(stackBuilt){
+    return;
+  }
+  stackBuilt = true;
 
+  var zone = document.getElementById('stackZone');
 
-  function buildMemories(){
+  memoriesData.forEach(function(m, i){
 
-    if(stackBuilt){
-      return;
-    }
+    var card = document.createElement('div');
+    card.className = 'polaroid';
+    card.dataset.angle = m.angle;
 
-    stackBuilt = true;
+    // Foto
+    var photo = document.createElement('div');
+    photo.className = 'photo';
 
+    var img = document.createElement('img');
+    img.src = m.image;
+    img.alt = 'Foto kenangan ' + (i + 1);
+    photo.appendChild(img);
 
-    var zone =
-      document.getElementById(
-        'stackZone'
-      );
+    // Caption (kalau kosong, pakai ♥)
+    var cap = document.createElement('div');
+    cap.className = 'caption';
+    cap.textContent = m.caption || '♥';
 
+    card.appendChild(photo);
+    card.appendChild(cap);
 
-    memoriesData.forEach(
-      function(m, i){
+    // Klik: kartu teratas pindah ke belakang tumpukan
+    card.addEventListener('click', function(){
+      var top = zone.lastElementChild;
+      if(top){
+        zone.prepend(top);
+        reflowStack();
+      }
+    });
 
-        var card =
-          document.createElement(
-            'div'
-          );
+    // Foto pertama di data = paling atas, jadi di-prepend
+    zone.prepend(card);
+  });
 
+  reflowStack();
+}
 
-        card.className =
-          'polaroid';
-
-
-        card.style.zIndex =
-          memoriesData.length - i;
-
-
-        card.dataset.angle =
-          m.angle;
-
-
-        card.style.transform =
-          'rotate(' +
-          m.angle +
-          'deg) translateY(' +
-          (i * 2) +
-          'px)';
-
-
-        /*
-          BAGIAN INI YANG DIPERBAIKI.
-          Sekarang gambar benar-benar
-          dimasukkan ke dalam polaroid.
-        */
-
-        card.innerHTML =
-
-          '<div class="photo">' +
-
-            '<img src="' +
-              m.image +
-            '" alt="Foto kenangan ' + (i + 1) +
-            '">' +
-
-          '</div>' +
-
-          '<div class="caption">♥</div>';
-
-
-        card.addEventListener(
-          'click',
-          function(){
-
-            var top =
-              zone.lastElementChild;
-
-
-            if(top){
-
-              zone.prepend(top);
-
-              reflowStack();
-
-            }
-
-          }
-        );
-
+buildMemories();
 
         zone.prepend(card);
 
